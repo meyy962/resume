@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEYYARASU R — Computer Science &amp; Business Systems Portfolio &amp; Resume</title>
+  <meta
+    name="description"
+    content="Personal portfolio and interactive resume of Meyyarasu R, Computer Science and Business Systems undergraduate at Thiagarajar College of Engineering."
+  />
+  <meta name="keywords" content="Meyyarasu R, Computer Science and Business Systems, Thiagarajar College of Engineering, Portfolio, Resume, Web Development, IoT" />
+  <meta name="author" content="Meyyarasu R" />
+
+  <!-- Elegant Light Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="#home" class="nav-logo" id="navLogo">MEYYARASU</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#leadership" class="nav-link">Leadership</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-edit-nav" id="btnOpenEditor">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M13.586 3.586a2 2 0 112.828 2.828l-8.5 8.5L4 16l1.086-3.914 8.5-8.5z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Edit Resume</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Full-Screen Portfolio Website -->
+  <main id="portfolioMain">
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-accent" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="hero-eyebrow" id="heroEyebrow">Portfolio &amp; Resume</span>
+          <h1 class="hero-name" id="heroName">MEYYARASU R</h1>
+          <p class="hero-role" id="heroRole">Computer Science &amp; Business Systems Student</p>
+          <p class="hero-tagline" id="heroTagline">
+            "Building technology-driven solutions through programming, creativity and problem-solving."
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg" id="btnHeroDownload">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 15.5v1A1.5 1.5 0 005.5 18h9a1.5 1.5 0 001.5-1.5v-1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Download Resume</span>
+            </button>
+            <a href="#projects" class="btn btn-outline btn-lg" id="btnHeroProjects">
+              <span>View Projects</span>
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-socials" id="heroSocials">
+            <!-- Dynamically rendered GitHub / LinkedIn / Portfolio icon links -->
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-card">
+            <div class="profile-frame" id="heroPhotoFrame">
+              <img id="heroPhotoImg" alt="Meyyarasu R profile photo" hidden />
+              <div class="profile-monogram" id="heroPhotoFallback">MR</div>
+            </div>
+            <div class="profile-upload-bar">
+              <label for="heroPhotoInput" class="photo-upload-chip">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 13.5V16a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0016 16v-2.5M10 12V3m0 0L6.5 6.5M10 3l3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Upload Photo</span>
+              </label>
+              <input type="file" id="heroPhotoInput" accept="image/png, image/jpeg, image/webp" hidden />
+              <button type="button" class="photo-remove-chip" id="btnHeroRemovePhoto" hidden>Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMICALLY ORDERED PORTFOLIO SECTIONS -->
+    <div id="dynamicSectionsRoot"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCopy">&copy; 2026 Meyyarasu R. Built as an interactive portfolio &amp; resume.</p>
+      <div class="footer-actions">
+        <button type="button" class="footer-link-btn" id="btnFooterEdit">Edit Resume</button>
+        <button type="button" class="footer-link-btn" id="btnFooterDownload">Download PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="btnBackToTop" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M10 15V5m0 0l-4.5 4.5M10 5l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">Project Details</h3>
+        <button type="button" class="modal-close" data-close-modal="projectModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="projectModalBody"></div>
+      <div class="modal-footer" id="projectModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- RESUME EDITOR DRAWER / DASHBOARD -->
+  <div class="editor-overlay" id="editorOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="editorDrawerTitle">
+    <aside class="editor-drawer">
+      <div class="editor-drawer-header">
+        <div>
+          <h2 id="editorDrawerTitle">Resume Editor</h2>
+          <p class="editor-subtitle" id="saveStatusLabel">Auto-saved locally</p>
+        </div>
+        <div class="editor-header-actions">
+          <button type="button" class="btn btn-soft-danger btn-sm" id="btnResetDefaults">Reset</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnEditorDownload">Download PDF</button>
+          <button type="button" class="modal-close" id="btnCloseEditor" aria-label="Close editor">&times;</button>
+        </div>
+      </div>
+
+      <!-- Editor Category Tabs -->
+      <div class="editor-tabs" role="tablist" aria-label="Editor sections">
+        <button type="button" class="editor-tab active" data-editor-tab="personal">Personal &amp; About</button>
+        <button type="button" class="editor-tab" data-editor-tab="academics">Education &amp; Skills</button>
+        <button type="button" class="editor-tab" data-editor-tab="work">Projects &amp; Exp</button>
+        <button type="button" class="editor-tab" data-editor-tab="extras">Certs &amp; Leadership</button>
+        <button type="button" class="editor-tab" data-editor-tab="layout">Section Layout</button>
+      </div>
+
+      <div class="editor-drawer-body">
+        <!-- TAB 1: Personal, Photo, About & Contact -->
+        <div class="editor-pane active" id="pane-personal">
+          <div class="editor-group">
+            <h3>Profile Photo</h3>
+            <div class="editor-photo-row">
+              <div class="editor-photo-thumb">
+                <img id="drawerPhotoImg" alt="Profile preview" hidden />
+                <span id="drawerPhotoFallback">MR</span>
+              </div>
+              <div class="editor-photo-controls">
+                <label for="drawerPhotoInput" class="btn btn-outline btn-sm">Upload Profile Photo</label>
+                <input type="file" id="drawerPhotoInput" accept="image/png, image/jpeg, image/webp" hidden />
+                <button type="button" class="btn btn-ghost btn-sm" id="btnDrawerRemovePhoto" hidden>Remove Photo</button>
+                <p class="field-note">Updates your Hero section and PDF resume immediately.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Hero &amp; Identity</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="edFullName">Full Name</label>
+                <input type="text" id="edFullName" data-bind="personal.fullName" />
+              </div>
+              <div class="form-field">
+                <label for="edNavLogo">Navbar Brand Name</label>
+                <input type="text" id="edNavLogo" data-bind="personal.brandName" />
+              </div>
+              <div class="form-field full-span">
+                <label for="edRole">Headline / Role</label>
+                <input type="text" id="edRole" data-bind="personal.role" />
+              </div>
+              <div class="form-field full-span">
+                <label for="edTagline">Hero Tagline / Quote</label>
+                <textarea id="edTagline" rows="2" data-bind="personal.tagline"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>About Me</h3>
+            <div class="form-field">
+              <label for="edAbout">About Paragraphs (separate paragraphs with a blank line)</label>
+              <textarea id="edAbout" rows="5" data-bind="about"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Contact &amp; Social Links</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="edEmail">Email</label>
+                <input type="email" id="edEmail" data-bind="contact.email" />
+              </div>
+              <div class="form-field">
+                <label for="edPhone">Phone</label>
+                <input type="tel" id="edPhone" data-bind="contact.phone" />
+              </div>
+              <div class="form-field full-span">
+                <label for="edLocation">Location</label>
+                <input type="text" id="edLocation" data-bind="contact.location" />
+              </div>
+              <div class="form-field">
+                <label for="edGithub">GitHub URL</label>
+                <input type="url" id="edGithub" data-bind="contact.github" />
+              </div>
+              <div class="form-field">
+                <label for="edLinkedin">LinkedIn URL</label>
+                <input type="url" id="edLinkedin" data-bind="contact.linkedin" />
+              </div>
+              <div class="form-field full-span">
+                <label for="edPortfolio">Portfolio URL (optional — leave blank if none)</label>
+                <input type="url" id="edPortfolio" data-bind="contact.portfolio" placeholder="Not provided" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Education & Skills -->
+        <div class="editor-pane" id="pane-academics" hidden>
+          <div class="editor-group">
+            <div class="group-head">
+              <h3>Education</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddEducation">+ Add Education</button>
+            </div>
+            <div id="edEducationList" class="editor-card-list"></div>
+          </div>
+
+          <div class="editor-group">
+            <div class="group-head">
+              <h3>Technical Skills</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddSkillCategory">+ Add Category</button>
+            </div>
+            <div id="edSkillsList" class="editor-card-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Projects & Experience -->
+        <div class="editor-pane" id="pane-work" hidden>
+          <div class="editor-group">
+            <div class="group-head">
+              <h3>Projects</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddProject">+ Add Project</button>
+            </div>
+            <div id="edProjectsList" class="editor-card-list"></div>
+          </div>
+
+          <div class="editor-group">
+            <div class="group-head">
+              <h3>Experience / Internship</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddExperience">+ Add Experience</button>
+            </div>
+            <div id="edExperienceList" class="editor-card-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Certifications & Leadership -->
+        <div class="editor-pane" id="pane-extras" hidden>
+          <div class="editor-group">
+            <div class="group-head">
+              <h3>Certifications</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddCertification">+ Add Certification</button>
+            </div>
+            <div id="edCertificationsList" class="editor-card-list"></div>
+          </div>
+
+          <div class="editor-group">
+            <div class="group-head">
+              <h3>Leadership &amp; Activities</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddLeadership">+ Add Activity</button>
+            </div>
+            <div id="edLeadershipList" class="editor-card-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Section Order & Visibility -->
+        <div class="editor-pane" id="pane-layout" hidden>
+          <div class="editor-group">
+            <h3>Section Order &amp; Visibility</h3>
+            <p class="field-note">Reorder portfolio sections or toggle visibility. Changes update the live page and PDF order.</p>
+            <ul class="layout-order-list" id="edSectionOrderList"></ul>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage"></p>
+      </div>
+      <div class="modal-footer" id="confirmFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
+</html>
